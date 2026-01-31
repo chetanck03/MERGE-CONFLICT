@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>WalletX Escrow Notification</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            background-color: #ffffff; 
+            color: #1f2937; 
+            margin: 0; 
+            padding: 20px; 
+        }
+        .container { 
+            max-width: 600px; 
+            margin: 0 auto; 
+            background-color: #ffffff; 
+            border: 2px solid #e5e7eb; 
+            border-radius: 12px; 
+            padding: 30px; 
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .header { 
+            text-align: center; 
+            margin-bottom: 30px; 
+            background-color: #3b82f6; 
+            color: #ffffff; 
+            padding: 25px; 
+            border-radius: 8px; 
+            margin: -30px -30px 30px -30px;
+        }
+        .header h1 { color: #ffffff; font-size: 28px; margin: 0; font-weight: 700; }
+        .header p { color: #dbeafe; font-size: 16px; margin: 10px 0 0 0; }
+        .content { 
+            background-color: #f9fafb; 
+            border: 2px solid #e5e7eb; 
+            padding: 25px; 
+            border-radius: 8px; 
+            margin: 20px 0; 
+        }
+        .content h3 {
+            color: #1f2937;
+            font-size: 18px;
+            font-weight: 700;
+            margin: 0 0 20px 0;
+        }
+        .detail { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: flex-start; 
+            padding: 15px 0; 
+            border-bottom: 2px solid #e5e7eb; 
+        }
+        .detail:last-child { border-bottom: none; }
+        .label { 
+            color: #374151; 
+            font-weight: 700; 
+            flex-shrink: 0; 
+            margin-right: 15px; 
+            min-width: 140px; 
+            font-size: 14px;
+        }
+        .value { 
+            color: #111827; 
+            font-weight: 600; 
+            word-break: break-all; 
+            overflow-wrap: break-word; 
+            text-align: right; 
+            flex: 1; 
+            font-size: 14px;
+        }
+        .value.hash { 
+            font-family: 'Courier New', monospace; 
+            font-size: 12px; 
+            line-height: 1.4; 
+            text-align: right; 
+            background-color: #e5e7eb;
+            color: #1f2937;
+            padding: 6px 10px;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+        .amount { 
+            color: #059669; 
+            font-size: 18px; 
+            font-weight: 800; 
+            text-align: right; 
+        }
+        .status { 
+            color: #059669; 
+            font-weight: 700; 
+            text-align: right; 
+            font-size: 14px;
+        }
+        .button { 
+            display: inline-block; 
+            background-color: #3b82f6; 
+            color: #ffffff !important; 
+            text-decoration: none; 
+            padding: 14px 28px; 
+            border-radius: 8px; 
+            font-weight: 700; 
+            margin: 20px 0; 
+            border: 2px solid #3b82f6;
+            font-size: 16px;
+        }
+        .security-section {
+            background-color: #f0fdf4;
+            border: 2px solid #22c55e;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .security-title {
+            color: #15803d;
+            font-weight: 700;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+        .security-text {
+            color: #166534;
+            font-size: 14px;
+            line-height: 1.6;
+            font-weight: 500;
+        }
+        .footer { 
+            text-align: center; 
+            margin-top: 30px; 
+            color: #6b7280; 
+            font-size: 14px; 
+            border-top: 2px solid #e5e7eb;
+            padding-top: 20px;
+            font-weight: 500;
+        }
+        .main-title {
+            color: #1f2937;
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        .main-description {
+            color: #374151;
+            font-size: 16px;
+            margin-bottom: 25px;
+            line-height: 1.5;
+            font-weight: 500;
+        }
+        
+        /* Mobile Responsive Styles */
+        @media (max-width: 600px) {
+            body { padding: 10px; }
+            .container { padding: 20px; }
+            .header { 
+                margin: -20px -20px 20px -20px; 
+                padding: 20px; 
+            }
+            .header h1 { font-size: 24px; }
+            .content { padding: 20px; }
+            .detail { flex-direction: column; align-items: flex-start; gap: 8px; }
+            .label { margin-right: 0; margin-bottom: 5px; min-width: auto; }
+            .value { text-align: left; max-width: 100%; flex: none; }
+            .value.hash { font-size: 11px; text-align: left; }
+            .amount { text-align: left; }
+            .status { text-align: left; }
+            .button { width: 100%; text-align: center; box-sizing: border-box; }
+        }
+        
+        @media (max-width: 480px) {
+            .container { padding: 15px; }
+            .content { padding: 15px; }
+            .header { 
+                margin: -15px -15px 15px -15px; 
+                padding: 15px; 
+            }
+            .header h1 { font-size: 22px; }
+            .value.hash { font-size: 10px; word-spacing: -2px; text-align: left; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>WalletX</h1>
+            <p>Secure Multi-Blockchain Wallet</p>
+        </div>
+        
+        <h2 class="main-title"> Escrow Payment Created</h2>
+        
+        <p class="main-description">
+            A new escrow payment has been successfully created on the blockchain. Your funds are now securely held in the smart contract.
+        </p>
+        
+        <div class="content">
+            <h3>Escrow Details</h3>
+            
+            <div class="detail">
+                <span class="label">Transaction Hash: </span>
+                <span class="value hash" title="{{transactionHash}}"> {{transactionHash}}</span>
+            </div>
+            <div class="detail">
+                <span class="label">Recipient Address: </span>
+                <span class="value hash" title="{{recipientAddress}}"> {{recipientAddress}}</span>
+            </div>
+            <div class="detail">
+                <span class="label">Amount: </span>
+                <span class="value amount"> {{amount}} {{currency}}</span>
+            </div>
+            <div class="detail">
+                <span class="label">Network:</span>
+                <span class="value"> {{network}}</span>
+            </div>
+            <div class="detail">
+                <span class="label">Created At: </span>
+                <span class="value"> {{createdAt}}</span>
+            </div>
+            <div class="detail">
+                <span class="label">Status: </span>
+                <span class="value status"> Completed</span>
+            </div>
+        </div>
+        
+        <div style="text-align: center;">
+            <a href="{{explorerUrl}}" class="button">🔗 View on Explorer</a>
+        </div>
+        
+        <div class="security-section">
+            <div class="security-title">🛡️ Security Information</div>
+            <div class="security-text">
+                Your funds are securely held in the smart contract. The recipient can claim them, or you can refund if needed.
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>&copy; {{currentYear}} WalletX. All rights reserved.</p>
+            <p>Visit <a href="{{websiteUrl}}" style="color: #165be6;">{{websiteUrl}}</a></p>
+        </div>
+    </div>
+</body>
+</html>

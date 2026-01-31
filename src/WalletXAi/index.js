@@ -1,0 +1,1 @@
+export { default as WalletXAIChat } from './WalletXAIChat'

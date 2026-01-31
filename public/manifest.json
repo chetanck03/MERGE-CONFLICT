@@ -1,0 +1,61 @@
+{
+  "name": "WalletX - AI-Powered Multi-Chain Crypto Wallet",
+  "short_name": "WalletX",
+  "description": "Revolutionary multi-chain DeFi platform with AI-powered smart contract deployment, trustless escrow system, and temporary wallets across 8 EVM networks.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0a0a",
+  "theme_color": "#8B5CF6",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/wallet.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/wallet.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["finance", "utilities", "productivity"],
+  "screenshots": [
+    {
+      "src": "/images/evm-dashboard.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "label": "WalletX Dashboard"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Dashboard",
+      "short_name": "Dashboard",
+      "description": "Access your wallet dashboard",
+      "url": "/dashboard",
+      "icons": [
+        {
+          "src": "/wallet.png",
+          "sizes": "96x96"
+        }
+      ]
+    },
+    {
+      "name": "About",
+      "short_name": "About",
+      "description": "Learn about WalletX",
+      "url": "/about",
+      "icons": [
+        {
+          "src": "/wallet.png",
+          "sizes": "96x96"
+        }
+      ]
+    }
+  ],
+  "related_applications": [],
+  "prefer_related_applications": false
+}
